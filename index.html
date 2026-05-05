@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husky Confeiteiro | Animação App</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+<body>
+
+  <!-- TELA DE CARREGAMENTO -->
+  <div id="splash-screen">
+    <div class="splash-pattern"></div>
+
+    <div class="splash-content">
+      <div class="logo-glow">
+        <img src="./assets/logo-husky.svg" alt="Husky Confeiteiro" class="splash-logo" />
+      </div>
+
+      <h1>Husky Confeiteiro</h1>
+      <p>Preparando sua experiência...</p>
+
+      <div class="loading-dots" aria-label="Carregando">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="app-shell">
+
+    <!-- TOPO -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./assets/logo-husky.svg" alt="Logo Husky" />
+        <div>
+          <strong>Husky Confeiteiro</strong>
+          <span>Doces artesanais em Embu das Artes</span>
+        </div>
+      </div>
+
+      <button class="cart-button" id="cartButton">
+        🛒
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <!-- ABAS -->
+    <nav class="tabs">
+      <button class="tab active" data-screen="home">Início</button>
+      <button class="tab" data-screen="menu">Cardápio</button>
+      <button class="tab" data-screen="orders">Pedido</button>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <main id="screenContainer">
+
+      <!-- TELA INÍCIO -->
+      <section class="screen page-transition active-screen" id="home">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="mini-label">PROMOÇÃO DO DIA</span>
+            <h2>Bolos de pote cremosos, geladinhos e feitos com carinho.</h2>
+            <p>Teste de animação estilo app: tela inicial, troca de abas, cards, botões e carregamento com a identidade da Husky.</p>
+            <button class="husky-button" data-go="menu">Ver cardápio</button>
+          </div>
+
+          <div class="hero-product">
+            <div class="product-illustration">
+              <span class="cream"></span>
+              <span class="cake"></span>
+              <span class="cream"></span>
+              <span class="cake"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h3>Mais pedidos</h3>
+          <p>Cards entrando com animação suave.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card delay-1">
+            <div class="product-image brigadeiro"></div>
+            <h4>Lambe Lambe Brigadeiro</h4>
+            <p>Bolo de chocolate com brigadeiro cremoso.</p>
+            <strong>R$ 18,00</strong>
+          </article>
+
+          <article class="product-card delay-2">
+            <div class="product-image prestigio"></div>
+            <h4>Uivo de Prestígio</h4>
+            <p>Chocolate com coco em camadas.</p>
+            <strong>R$ 18,00</strong>
+          </article>
+        </div>
+      </section>
+
+      <!-- TELA CARDÁPIO -->
+      <section class="screen" id="menu">
+        <div class="section-title">
+          <h3>Cardápio</h3>
+          <p>Escolha seus bolos favoritos.</p>
+        </div>
+
+        <div id="skeletonArea" class="product-grid">
+          <div class="skeleton-card">
+            <div class="skeleton-img"></div>
+            <div class="skeleton-line big"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line small"></div>
+          </div>
+
+          <div class="skeleton-card">
+            <div class="skeleton-img"></div>
+            <div class="skeleton-line big"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line small"></div>
+          </div>
+        </div>
+
+        <div id="menuProducts" class="product-grid hidden">
+          <article class="product-card">
+            <div class="product-image brigadeiro"></div>
+            <h4>Lambe Lambe Brigadeiro</h4>
+            <p>Camadas de bolo de chocolate com brigadeiro.</p>
+            <div class="product-footer">
+              <strong>R$ 18,00</strong>
+              <button class="add-button" data-name="Lambe Lambe Brigadeiro">Adicionar</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image prestigio"></div>
+            <h4>Uivo de Prestígio</h4>
+            <p>Chocolate, coco e cremosidade na medida.</p>
+            <div class="product-footer">
+              <strong>R$ 18,00</strong>
+              <button class="add-button" data-name="Uivo de Prestígio">Adicionar</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image maracuja"></div>
+            <h4>Abana Rabo</h4>
+            <p>Chocolate com creme de maracujá.</p>
+            <div class="product-footer">
+              <strong>R$ 18,00</strong>
+              <button class="add-button" data-name="Abana Rabo">Adicionar</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image oreo"></div>
+            <h4>Pata Crocante</h4>
+            <p>Oreo com creme de leite ninho.</p>
+            <div class="product-footer">
+              <strong>R$ 18,00</strong>
+              <button class="add-button" data-name="Pata Crocante">Adicionar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TELA PEDIDO -->
+      <section class="screen" id="orders">
+        <div class="section-title">
+          <h3>Meu pedido</h3>
+          <p>Resumo simples para testar a animação.</p>
+        </div>
+
+        <div class="order-box">
+          <div id="emptyOrder" class="empty-order">
+            <img src="./assets/logo-husky.svg" alt="Husky" />
+            <h4>Seu pedido está vazio</h4>
+            <p>Adicione um bolo de pote no cardápio para ver o carrinho funcionando.</p>
+            <button class="husky-button" data-go="menu">Ir para o cardápio</button>
+          </div>
+
+          <div id="orderList" class="order-list hidden"></div>
+
+          <div id="orderTotal" class="order-total hidden">
+            <span>Total</span>
+            <strong>R$ <b id="totalValue">0,00</b></strong>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+      <strong>Adicionado!</strong>
+      <span>Produto incluído no pedido.</span>
+    </div>
+
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
